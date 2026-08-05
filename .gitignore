@@ -1,0 +1,10 @@
+# XAMPP / PHP
+*.log
+*.swp
+.DS_Store
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+/vendor/
+*.env
+config/secrets.php
