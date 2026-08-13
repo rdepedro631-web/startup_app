@@ -4,8 +4,9 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// 2. Database Connection
-require_once __DIR__ . '/../config/database.php';
+// 2. Database Connection & Authentication
+require_once __DIR__ . '/../config/auth.php';
+requireLogin('../login.php');
 
 // 3. Fetch Items
 $stmt = $pdo->query('SELECT * FROM items ORDER BY created_at DESC');

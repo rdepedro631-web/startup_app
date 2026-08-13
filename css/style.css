@@ -315,3 +315,80 @@ body {
     from { opacity: 0; transform: translateY(5px); }
     to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ══ SYSTEM ADMIN PROFILE ═══════════════════════════════════ */
+.pv-admin-pill {
+    background: var(--pv-surface-2) !important;
+    border: 1px solid var(--pv-border) !important;
+    border-radius: 99px !important;
+    color: var(--pv-text) !important;
+    transition: var(--pv-transition) !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pv-admin-pill:hover,
+.pv-admin-pill:focus,
+.pv-admin-pill[aria-expanded="true"] {
+    background: #202534 !important;
+    border-color: rgba(108, 99, 255, 0.4) !important;
+    box-shadow: 0 0 16px var(--pv-accent-glow) !important;
+}
+
+.pv-admin-avatar {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.85rem;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+    flex-shrink: 0;
+}
+
+.pv-admin-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--pv-text);
+    line-height: 1.2;
+}
+
+.pv-admin-role {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--pv-muted);
+    letter-spacing: 0.3px;
+}
+
+.pv-admin-badge {
+    background: rgba(245, 158, 11, 0.12) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: 99px;
+}
+
+.pv-dropdown-menu {
+    background: var(--pv-surface) !important;
+    border: 1px solid var(--pv-border) !important;
+    border-radius: var(--pv-radius-sm) !important;
+    padding: 8px !important;
+    min-width: 220px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.pv-dropdown-menu .dropdown-item {
+    border-radius: 6px;
+    font-size: 0.8rem;
+    padding: 7px 12px;
+    transition: var(--pv-transition);
+}
+
+.pv-dropdown-menu .dropdown-item:hover {
+    background: rgba(108, 99, 255, 0.15) !important;
+    color: #fff !important;
+}

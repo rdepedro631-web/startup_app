@@ -3,7 +3,10 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/auth.php';
+requireLogin('../login.php');
+
+$currentAdmin = getLoggedInAdmin();
 
 if (!isset($_GET['id'])) {
     header('Location: ../index.php');
@@ -77,9 +80,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </a>
                 </li>
             </ul>
-            <span class="badge pv-badge-online">
-                <span class="pv-status-dot"></span> DB Connected
-            </span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge pv-badge-online d-none d-sm-inline-flex">
+                    <span class="pv-status-dot"></span> DB Connected
+                </span>
+
+                <!-- System Admin Profile Dropdown -->
+                <div class="dropdown">
+                    <button class="btn pv-admin-pill dropdown-toggle d-flex align-items-center gap-2 p-1 pe-2 pe-md-3 border-0" 
+                            type="button" id="editAdminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="pv-admin-avatar">
+                            <i class="bi bi-person-fill-gear"></i>
+                        </div>
+                        <div class="d-none d-md-flex flex-column text-start">
+                            <span class="pv-admin-name"><?= htmlspecialchars($currentAdmin['full_name'] ?? 'System Admin') ?></span>
+                            <span class="pv-admin-role"><?= htmlspecialchars($currentAdmin['role'] ?? 'Superuser') ?></span>
+                        </div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end pv-dropdown-menu shadow-lg border-0" aria-labelledby="editAdminDropdown">
+                        <li class="dropdown-header">
+                            <div class="fw-bold text-light"><?= htmlspecialchars($currentAdmin['full_name'] ?? 'System Administrator') ?></div>
+                            <small class="text-secondary"><?= htmlspecialchars($currentAdmin['email'] ?? 'admin@phonevault.local') ?></small>
+                        </li>
+                        <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                        <li>
+                            <div class="dropdown-item-text text-secondary d-flex align-items-center justify-content-between" style="font-size:0.75rem;">
+                                <span>Role</span> <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25"><?= htmlspecialchars($currentAdmin['role'] ?? 'Superadmin') ?></span>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="../actions/logout.php">
+                                <i class="bi bi-box-arrow-right"></i> Sign Out
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </nav>

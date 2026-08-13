@@ -4,8 +4,11 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-// 2. Database Connection
-require_once __DIR__ . '/config/database.php';
+// 2. Authentication & Database Connection
+require_once __DIR__ . '/config/auth.php';
+requireLogin('login.php');
+
+$currentAdmin = getLoggedInAdmin();
 
 // 3. Handle CREATE
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_item'])) {
@@ -85,15 +88,62 @@ $avg_price       = $total_count > 0 ? $total_valuation / $total_count : 0;
             <!-- Right Side -->
             <div class="d-flex align-items-center gap-3">
                 <!-- DB Status Badge -->
-                <span class="badge pv-badge-online">
+                <span class="badge pv-badge-online d-none d-sm-inline-flex">
                     <span class="pv-status-dot"></span> DB Connected
                 </span>
-                <!-- Export Button -->
-                <a href="actions/export_pdf.php" target="_blank"
-                   class="btn btn-outline-light btn-sm d-flex align-items-center gap-1">
-                    <i class="bi bi-download"></i>
-                    <span class="d-none d-sm-inline">Export PDF</span>
-                </a>
+
+                <!-- System Admin Profile Dropdown -->
+                <div class="dropdown">
+                    <button class="btn pv-admin-pill dropdown-toggle d-flex align-items-center gap-2 p-1 pe-2 pe-md-3 border-0" 
+                            type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="pv-admin-avatar">
+                            <i class="bi bi-person-fill-gear"></i>
+                        </div>
+                        <div class="d-none d-md-flex flex-column text-start">
+                            <span class="pv-admin-name"><?= htmlspecialchars($currentAdmin['full_name'] ?? 'System Admin') ?></span>
+                            <span class="pv-admin-role"><?= htmlspecialchars($currentAdmin['role'] ?? 'Superuser') ?></span>
+                        </div>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end pv-dropdown-menu shadow-lg border-0" aria-labelledby="adminDropdown">
+                        <li class="dropdown-header">
+                            <div class="fw-bold text-light"><?= htmlspecialchars($currentAdmin['full_name'] ?? 'System Administrator') ?></div>
+                            <small class="text-secondary"><?= htmlspecialchars($currentAdmin['email'] ?? 'admin@phonevault.local') ?></small>
+                        </li>
+                        <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                        <li>
+                            <div class="dropdown-item-text text-secondary d-flex align-items-center justify-content-between" style="font-size:0.75rem;">
+                                <span>Username</span> <span class="text-light fw-semibold">@<?= htmlspecialchars($currentAdmin['username'] ?? 'admin') ?></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="dropdown-item-text text-secondary d-flex align-items-center justify-content-between" style="font-size:0.75rem;">
+                                <span>Role</span> <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25"><?= htmlspecialchars($currentAdmin['role'] ?? 'Superadmin') ?></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="dropdown-item-text text-secondary d-flex align-items-center justify-content-between" style="font-size:0.75rem;">
+                                <span>Privilege</span> <span class="text-success fw-semibold"><i class="bi bi-shield-check"></i> Full Access</span>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-2 text-light" href="actions/export_pdf.php" target="_blank">
+                                <i class="bi bi-file-earmark-pdf text-danger"></i> Export PDF Report
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-2 text-light" href="javascript:location.reload()">
+                                <i class="bi bi-arrow-clockwise text-primary"></i> Refresh Dashboard
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider border-secondary opacity-25"></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="actions/logout.php">
+                                <i class="bi bi-box-arrow-right"></i> Sign Out
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -112,9 +162,14 @@ $avg_price       = $total_count > 0 ? $total_valuation / $total_count : 0;
             <h1 class="pv-page-title mb-0">Inventory Dashboard</h1>
             <p class="pv-page-sub mb-0">Manage, track, and monitor your smartphone catalog.</p>
         </div>
-        <span class="badge bg-secondary">
-            <?= $total_count ?> Device<?= $total_count !== 1 ? 's' : '' ?>
-        </span>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge pv-admin-badge d-inline-flex align-items-center gap-1">
+                <i class="bi bi-shield-lock-fill"></i> System Admin Mode
+            </span>
+            <span class="badge bg-secondary">
+                <?= $total_count ?> Device<?= $total_count !== 1 ? 's' : '' ?>
+            </span>
+        </div>
     </div>
 
     <!-- ── KPI Cards ──────────────────────────────────── -->
